@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Űrutazás Foglalás</title>
+    <style>
+        /* --- ALAPBEÁLLÍTÁSOK ÉS VÁLTOZÓK --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #f107a3 0%, #7b2ff7 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --bg-color: #0b0d17;
+            --text-light: #ffffff;
+            --text-muted: #a0a4b8;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            /* Ez felel a sima görgetésért a gombkattintáskor */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- HERO SZEKCIÓ --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            /* Placeholder űrhajó/űr kép Unsplashről egy sötétítő réteggel */
+            background: linear-gradient(rgba(11, 13, 23, 0.6), rgba(11, 13, 23, 0.9)),
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 5rem);
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(123, 47, 247, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: var(--primary-gradient);
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(123, 47, 247, 0.4);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(241, 7, 163, 0.6);
+        }
+
+        /* --- UTICÉLOK KÁRTYÁK (CSS GRID) --- */
+        .destinations-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .grid {
+            display: grid;
+            /* Responsive grid: automatikusan tördeli az oszlopokat */
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(123, 47, 247, 0.3);
+            border-color: rgba(241, 7, 163, 0.4);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* --- ŰRLAP SZEKCIÓ --- */
+        .booking-section {
+            padding: 80px 20px 120px;
+            background: linear-gradient(to bottom, var(--bg-color), #05060a);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #f107a3;
+            box-shadow: 0 0 15px rgba(241, 7, 163, 0.3);
+        }
+
+        /* select opciók színezése (mivel az OS stílus átveheti a fekete hátteret) */
+        option {
+            background-color: var(--bg-color);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SZEKCIÓ -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Utazás a Csillagok Közé</h1>
+            <p>Hagyd magad mögött a Föld gravitációját. Válaszd ki a következő generációs űrjárataidat, és tapasztald meg a kozmosz végtelen csodáit még ma.</p>
+            <!-- A href az űrlap ID-jára mutat -->
+            <a href="#foglalas-urlap" class="btn">Foglalj most</a>
+        </div>
+    </section>
+
+    <!-- UTICÉLOK KÁRTYÁK -->
+    <section class="destinations-section">
+        <h2 class="section-title">Népszerű Úticélok</h2>
+        <div class="grid">
+            
+            <!-- Hold kártya -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=800&auto=format&fit=crop" alt="A Hold" class="card-img">
+                <div class="card-content">
+                    <h3>Hold</h3>
+                    <p>A Föld hűséges kísérője. Éld át a mikrogravitációt, látogasd meg az Apollo-missziók leszállóhelyeit, és élvezd a lélegzetelállító Földfelkeltét a kráterek pereméről.</p>
+                </div>
+            </div>
+
+            <!-- Mars kártya -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop" alt="A Mars" class="card-img">
+                <div class="card-content">
+                    <h3>Mars</h3>
+                    <p>Légy részese a vörös bolygó kolonizációjának! Járd be az Olympus Mons hatalmas lejtőit, és barangolj a Valles Marineris lenyűgöző, végtelen kanyonjaiban.</p>
+                </div>
+            </div>
+
+            <!-- Jupiter kártya -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614726365723-4994b7264ee6?q=80&w=800&auto=format&fit=crop" alt="A Jupiter" class="card-img">
+                <div class="card-content">
+                    <h3>Jupiter holdjai</h3>
+                    <p>Irány a mélyűr! Merülj le az Európa jégpáncélja alatti óceánokba, vagy figyeld meg az Io aktív vulkánjait. Egy igazi extrém kaland a gázóriás árnyékában.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOGLALÁS ŰRLAP -->
+    <section id="foglalas-urlap" class="booking-section">
+        <h2 class="section-title">Foglald le az utazásod</h2>
+        <div class="form-container">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Teljes Név</label>
+                    <input type="text" id="name" placeholder="Pl.: Űrhajós Gábor" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail cím</label>
+                    <input type="email" id="email" placeholder="gabor@csillagflotta.hu" required>
+                </div>
+                <div class="form-group">
+                    <label for="destination">Válassz Úticélt</label>
+                    <select id="destination" required>
+                        <option value="" disabled selected>Válassz egy bolygót/holdat...</option>
+                        <option value="hold">Hold (3 napos út)</option>
+                        <option value="mars">Mars (3 hónapos út)</option>
+                        <option value="jupiter">Jupiter holdjai (2 éves expíció)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kérem a jegyem</button>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
