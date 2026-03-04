@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expedíció a Holdra - Részletek</title>
+    <style>
+        /* Ugyanazok a modern alapváltozók, mint a főoldalon */
+        :root {
+            /* Új Sci-Fi Kék színátmenet (világoskékből sötétebb kékbe) */
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --bg-color: #0b0d17;
+            --text-light: #ffffff;
+            --text-muted: #a0a4b8;
+            --transition: all 0.3s ease-in-out;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigáció (Vissza gomb) */
+        .nav-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 50px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 242, 254, 0.1); /* Finom kékes háttérszín */
+            border-color: rgba(0, 242, 254, 0.4); /* Kék keret */
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3); /* Kék ragyogás */
+        }
+
+        /* Kisebb Hero szekció a Holdnak */
+        .subpage-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(11, 13, 23, 0.4), var(--bg-color)),
+                        url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .subpage-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 242, 254, 0.4); /* Új kék ragyogás */
+            animation: fadeIn 1s ease;
+        }
+
+        /* Tartalom szekció (Cikk szerű elrendezés) */
+        .content-section {
+            max-width: 1000px;
+            margin: -50px auto 100px;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Programok (kép + szöveg) */
+        .program-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Minden második sornál cseréljük meg a képet és a szöveget (PC-n) */
+        .program-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .program-text {
+            flex: 1;
+        }
+
+        .program-text h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .program-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .program-img {
+            flex: 1;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .program-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.3); /* Kék árnyék rámutatáskor */
+        }
+
+        .cta-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: var(--primary-gradient);
+            border-radius: 50px;
+            /* Új kék árnyék a gombnak */
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4); 
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            /* Erősebb, világosabb kék ragyogás rámutatáskor */
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.6); 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobil reszponzivitás */
+        @media (max-width: 768px) {
+            .program-row, .program-row:nth-child(even) {
+                flex-direction: column;
+            }
+            .content-section {
+                margin: -20px 15px 50px;
+                padding: 25px;
+            }
+            .nav-bar {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="nav-bar">
+        <a href="index.html" class="back-btn">
+            &#8592; Vissza a főoldalra
+        </a>
+    </nav>
+
+    <!-- Kisebb Hero Szekció -->
+    <header class="subpage-hero">
+        <h1>Expedíció a Holdra</h1>
+    </header>
+
+    <!-- Részletes tartalom -->
+    <main class="content-section">
+        <p class="intro-text">
+            Csatlakozz egy exkluzív, 3 napos utazáshoz, ahol a történelem és a jövő találkozik. A Hold nem csak egy égitest, hanem az emberiség legnagyszerűbb kalandjainak színtere. Ismerd meg a programjainkat!
+        </p>
+
+       <!-- Program 1 -->
+        <div class="program-row">
+            <!-- Stabil, beágyazható Wikimedia thumbnail link a híres Buzz Aldrin fotóhoz -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_%28full_frame%29.jpg" 
+                 alt="Apollo 11 - Buzz Aldrin a Holdon" 
+                 class="program-img">
+            <div class="program-text">
+                <h2>A Történelem Nyomában</h2>
+                <p>Látogass el a Nyugalom Tengeréhez (Mare Tranquillitatis), és nézd meg saját szemeddel az Apollo 11 küldetés történelmi leszállóhelyét. A lábnyomok, amiket Neil Armstrong és Buzz Aldrin hagytak maguk után, a szél hiánya miatt ma is pont úgy néznek ki, mint 1969-ben.</p>
+            </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="program-row">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop" alt="Földfelkelte" class="program-img">
+            <div class="program-text">
+                <h2>A Lélegzetelállító Földfelkelte</h2>
+                <p>Éld át azt a pillanatot, amit csak a kiváltságos űrhajósok láthattak: ahogy a mi ragyogó, kék-zöld bolygónk felemelkedik a szürke holdi horizont felett. Egy különleges megfigyelő dómban, mikrogravitációs koktélok kíséretében élvezheted a kilátást.</p>
+            </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="program-row">
+            <img src="https://cdn.mos.cms.futurecdn.net/Z4LnLSVoYG6jumvXBC7Vvk-640-80.jpeg.webp" alt="Holdjáró Szafari" class="program-img">
+            <div class="program-text">
+                <h2>Holdjáró (Rover) Szafari</h2>
+                <p>Ülj be egy legmodernebb, teljesen elektromos, hermetikusan zárt Holdjáróba! Vezess át a hatalmas Tycho-kráter peremén, próbáld ki a drifttelést az 1/6-os gravitációban, és gyűjts saját holdkőzet mintát a memóriád (vagy a zsebed) számára.</p>
+            </div>
+        </div>
+
+        <!-- Foglalás CTA (Visszavisz a főoldal űrlapjához) -->
+        <div class="cta-container">
+            <h2 style="margin-bottom: 20px;">Készen állsz az indulásra?</h2>
+            <!-- A link visszavisz az index.html-re, egyenesen a foglalás szekcióhoz -->
+            <a href="index.html#foglalas-urlap" class="btn">Jegyfoglalás a Holdra</a>
+        </div>
+    </main>
+
+</body>
+</html>

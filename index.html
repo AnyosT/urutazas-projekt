@@ -7,7 +7,8 @@
     <style>
         /* --- ALAPBEÁLLÍTÁSOK ÉS VÁLTOZÓK --- */
         :root {
-            --primary-gradient: linear-gradient(135deg, #f107a3 0%, #7b2ff7 100%);
+             /* Új Sci-Fi Kék színátmenet (világoskékből sötétebb kékbe) */
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
             --card-bg: rgba(255, 255, 255, 0.05);
             --bg-color: #0b0d17;
             --text-light: #ffffff;
@@ -58,7 +59,7 @@
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 30px rgba(123, 47, 247, 0.3);
+            text-shadow: 0 10px 30px rgba(0, 242, 254, 0.4); /* Új kék ragyogás */
         }
 
         .hero p {
@@ -77,15 +78,17 @@
             text-decoration: none;
             background: var(--primary-gradient);
             border-radius: 50px;
-            box-shadow: 0 10px 20px rgba(123, 47, 247, 0.4);
+            /* Új kék árnyék a gombnak */
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4); 
             transition: var(--transition);
             border: none;
             cursor: pointer;
         }
 
         .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(241, 7, 163, 0.6);
+             transform: translateY(-5px);
+            /* Erősebb, világosabb kék ragyogás rámutatáskor */
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.6);
         }
 
         /* --- UTICÉLOK KÁRTYÁK (CSS GRID) --- */
@@ -120,8 +123,8 @@
 
         .card:hover {
             transform: translateY(-15px);
-            box-shadow: 0 20px 40px rgba(123, 47, 247, 0.3);
-            border-color: rgba(241, 7, 163, 0.4);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.3); /* Kék árnyék */
+            border-color: rgba(0, 242, 254, 0.4); /* Kék keret */
         }
 
         .card-img {
@@ -187,8 +190,8 @@
         .form-group input:focus, 
         .form-group select:focus {
             outline: none;
-            border-color: #f107a3;
-            box-shadow: 0 0 15px rgba(241, 7, 163, 0.3);
+            border-color: #00f2fe; /* Kék keret gépeléskor */
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
         }
 
         /* select opciók színezése (mivel az OS stílus átveheti a fekete hátteret) */
@@ -220,30 +223,39 @@
         <h2 class="section-title">Népszerű Úticélok</h2>
         <div class="grid">
             
-            <!-- Hold kártya -->
+           <!-- Hold kártya -->
             <div class="card">
                 <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=800&auto=format&fit=crop" alt="A Hold" class="card-img">
                 <div class="card-content">
                     <h3>Hold</h3>
                     <p>A Föld hűséges kísérője. Éld át a mikrogravitációt, látogasd meg az Apollo-missziók leszállóhelyeit, és élvezd a lélegzetelállító Földfelkeltét a kráterek pereméről.</p>
+                    <!-- EZ A GOMB VISZ AZ ÚJ OLDALRA -->
+                    <a href="hold.html" class="btn" style="padding: 10px 20px; font-size: 1rem; margin-top: 15px; display: inline-block;">Részletek & Programok</a>
                 </div>
             </div>
 
             <!-- Mars kártya -->
-            <div class="card">
+             <div class="card">
                 <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop" alt="A Mars" class="card-img">
                 <div class="card-content">
                     <h3>Mars</h3>
                     <p>Légy részese a vörös bolygó kolonizációjának! Járd be az Olympus Mons hatalmas lejtőit, és barangolj a Valles Marineris lenyűgöző, végtelen kanyonjaiban.</p>
+                    <!-- ÚJ GOMB -->
+                    <a href="mars.html" class="btn" style="padding: 10px 20px; font-size: 1rem; margin-top: 15px; display: inline-block;">Részletek & Programok</a>
                 </div>
             </div>
 
             <!-- Jupiter kártya -->
             <div class="card">
-                <img src="https://images.unsplash.com/photo-1614726365723-4994b7264ee6?q=80&w=800&auto=format&fit=crop" alt="A Jupiter" class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" 
+                     alt="A Jupiter bolygó" 
+                     class="card-img" 
+                     style="object-fit: contain; background-color: black;">
                 <div class="card-content">
                     <h3>Jupiter holdjai</h3>
                     <p>Irány a mélyűr! Merülj le az Európa jégpáncélja alatti óceánokba, vagy figyeld meg az Io aktív vulkánjait. Egy igazi extrém kaland a gázóriás árnyékában.</p>
+                    <!-- ÚJ GOMB -->
+                    <a href="jupiter.html" class="btn" style="padding: 10px 20px; font-size: 1rem; margin-top: 15px; display: inline-block;">Részletek & Programok</a>
                 </div>
             </div>
 

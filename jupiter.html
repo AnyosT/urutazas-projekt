@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utazás a Jupiter Holdjaira - Részletek</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --bg-color: #0b0d17;
+            --text-light: #ffffff;
+            --text-muted: #a0a4b8;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color); color: var(--text-light);
+            overflow-x: hidden; line-height: 1.6;
+        }
+
+        .nav-bar {
+            position: absolute; top: 0; left: 0; width: 100%; padding: 30px 50px; z-index: 100;
+        }
+
+        .back-btn {
+            color: white; text-decoration: none; font-size: 1.1rem; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(255, 255, 255, 0.1); padding: 10px 20px; border-radius: 50px;
+            backdrop-filter: blur(10px); transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: rgba(0, 242, 254, 0.4);
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .subpage-hero {
+            height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(11, 13, 23, 0.4), var(--bg-color)),
+                        url('https://images.unsplash.com/photo-1614726365723-4994b7264ee6?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .subpage-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem); background: var(--primary-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 242, 254, 0.4); animation: fadeIn 1s ease;
+        }
+
+        .content-section {
+            max-width: 1000px; margin: -50px auto 100px; padding: 40px;
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative; z-index: 10;
+        }
+
+        .intro-text { font-size: 1.2rem; color: var(--text-muted); text-align: center; margin-bottom: 50px; }
+
+        .program-row { display: flex; align-items: center; gap: 40px; margin-bottom: 60px; }
+        .program-row:nth-child(even) { flex-direction: row-reverse; }
+        .program-text { flex: 1; }
+        .program-text h2 { font-size: 2rem; margin-bottom: 15px; color: #fff; }
+        .program-text p { color: var(--text-muted); font-size: 1.1rem; }
+        
+        .program-img {
+            flex: 1; height: 300px; border-radius: 15px; object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .program-img:hover {
+            transform: scale(1.02); box-shadow: 0 20px 40px rgba(79, 172, 254, 0.3);
+        }
+
+        .cta-container { text-align: center; margin-top: 50px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+        .btn {
+            display: inline-block; padding: 15px 40px; font-size: 1.2rem; font-weight: bold;
+            color: white; text-decoration: none; background: var(--primary-gradient);
+            border-radius: 50px; box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+            transition: var(--transition); border: none; cursor: pointer;
+        }
+
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 242, 254, 0.6); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) {
+            .program-row, .program-row:nth-child(even) { flex-direction: column; }
+            .content-section { margin: -20px 15px 50px; padding: 25px; }
+            .nav-bar { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="back-btn">&#8592; Vissza a főoldalra</a>
+    </nav>
+
+    <header class="subpage-hero">
+        <h1>Jupiter Holdjai</h1>
+    </header>
+
+    <main class="content-section">
+        <p class="intro-text">
+            A végső határvidék. Egy 2 éves expedíció a Naprendszer gázóriásához, ahol a jéggel borított rejtélyes óceánok és a vulkánok pokla vár felfedezésre. Ez az utazás a legbátrabb kalandoroknak szól.
+        </p>
+
+        <div class="program-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Europa-moon.jpg/800px-Europa-moon.jpg" alt="Az Europa hold" class="program-img">
+            <div class="program-text">
+                <h2>Búvárkodás az Europa óceánjában</h2>
+                <p>Törjük át a több kilométer vastag jégpáncélt egy lézeres jégfúróval! Merülj le a sötét, de geotermikus kürtők által felmelegített felszín alatti óceánba egy speciális tengeralattjáróval, és keresd a földönkívüli élet nyomait az ismeretlen mélységben.</p>
+            </div>
+        </div>
+
+        <div class="program-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Io_highest_resolution_true_color.jpg/800px-Io_highest_resolution_true_color.jpg" alt="Az Io hold vulkánjai" class="program-img">
+            <div class="program-text">
+                <h2>Vulkánszafari az Io-n</h2>
+                <p>Az Io a Naprendszer vulkanikusan legaktívabb égitestje. Biztonságos távolságból, egy erősen páncélozott megfigyelőhajóból csodálhatod meg a több száz kilométer magasba lövellő kénes lávaszökőkutakat és a folyamatosan változó, sárgás-vörös felszínt.</p>
+            </div>
+        </div>
+
+        <div class="program-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Hubble_Shows_That_Jupiter%27s_Great_Red_Spot_Is_Smaller_than_Ever_Seen_Before.jpg/800px-Hubble_Shows_That_Jupiter%27s_Great_Red_Spot_Is_Smaller_than_Ever_Seen_Before.jpg" alt="A Jupiter Nagy Vörös Foltja" class="program-img">
+            <div class="program-text">
+                <h2>A Nagy Vörös Folt Közvetlen Megfigyelése</h2>
+                <p>A Ganymedesen lévő bázisunkról indulva olyan közel repülünk a Jupiter gigantikus, évezredek óta tomboló, Földnél is nagyobb viharához, hogy szinte érezni fogod a gázóriás félelmetes gravitációs erejét a hajótest burkolatán.</p>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <h2 style="margin-bottom: 20px;">Irány a mélyűr!</h2>
+            <a href="index.html#foglalas-urlap" class="btn">Jegyfoglalás a Jupiterhez</a>
+        </div>
+    </main>
+
+</body>
+</html>
